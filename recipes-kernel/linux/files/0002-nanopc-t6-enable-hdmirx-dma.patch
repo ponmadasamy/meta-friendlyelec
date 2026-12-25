@@ -1,0 +1,6 @@
+Placeholder patch: enable HDMI-RX DMA fix for RK3588.
+
+Replace with the actual backported fix for rk_hdmirx DMA when capturing
+4K@60fps via the HDMI-IN port.
+
+Applies to: drivers/media/platform/rockchip/hdmirx/

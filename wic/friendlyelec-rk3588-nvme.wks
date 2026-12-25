@@ -1,0 +1,4 @@
+# NVMe rootfs only; bootloader chain remains on eMMC.
+
+bootloader --ptable gpt
+part / --source rootfs --ondisk nvme0n1 --fstype=ext4 --label nvme-rootfs --align 8192 --extra-space 256M

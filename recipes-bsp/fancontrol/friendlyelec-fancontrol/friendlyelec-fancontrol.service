@@ -1,0 +1,16 @@
+[Unit]
+Description=FriendlyElec PWM Fan Control
+Documentation=https://wiki.friendlyelec.com/wiki/index.php/NanoPC-T6
+After=multi-user.target
+ConditionPathExists=/sys/class/pwm/pwmchip1
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/friendlyelec-fancontrol.sh
+Restart=on-failure
+RestartSec=5
+StandardOutput=null
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,6 @@
+# BitBake / editor leftovers if the layer is built in-tree
+*.pyc
+*.pyo
+__pycache__/
+*.swp
+*~

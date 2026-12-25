@@ -1,0 +1,8 @@
+# NanoPC-T6 eMMC GPT image (Rockchip-style raw loader + boot.img + rootfs).
+# Single-line entries only (Scarthgap wic/shlex). trust.img omitted if not deployed.
+
+bootloader --ptable gpt
+part --source rawcopy --sourceparams="file=idblock.img" --align 32 --no-table
+part --source rawcopy --sourceparams="file=uboot.img" --part-name uboot --offset 2M
+part --source rawcopy --sourceparams="file=boot.img" --part-name boot --align 4
+part / --source rootfs --ondisk mmcblk2 --fstype=ext4 --label rootfs --align 8192 --extra-space 256M

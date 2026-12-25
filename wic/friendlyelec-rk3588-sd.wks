@@ -1,0 +1,7 @@
+# NanoPC-T6 SD GPT image (Rockchip-style).
+
+bootloader --ptable gpt
+part --source rawcopy --sourceparams="file=idblock.img" --align 32 --no-table
+part --source rawcopy --sourceparams="file=uboot.img" --part-name uboot --offset 2M
+part --source rawcopy --sourceparams="file=boot.img" --part-name boot --align 4
+part / --source rootfs --ondisk mmcblk1 --fstype=ext4 --label rootfs --align 8192 --extra-space 256M

@@ -9,6 +9,23 @@ board runtime utilities. It is independent of any product or application layer.
 Current bring-up target is NanoPC-T6 (RK3588). The layer is structured so
 additional FriendlyElec boards, including Core modules, can be added later.
 
+## Versioning
+
+Current layer version: see [`VERSION`](VERSION).
+
+Bump the version in the same commit as the change. Do not create a git tag
+unless a release is requested.
+
+```bash
+bash bump-version.sh           # show
+bash bump-version.sh patch     # fixes
+bash bump-version.sh minor     # new board or feature
+bash bump-version.sh major     # breaking machine/recipe change
+```
+
+`LAYERSERIES_COMPAT_friendlyelec` stays `scarthgap`. `LAYERVERSION_friendlyelec`
+is the Yocto layer revision and is independent of `VERSION`.
+
 ## Supported Yocto release
 
 - scarthgap
@@ -61,6 +78,8 @@ meta-friendlyelec/
 ├── recipes-images/nanopc-t6-sbc-image.bb
 ├── wic/friendlyelec-rk3588-{emmc,sd,nvme}.wks
 ├── COPYING.MIT
+├── VERSION
+├── bump-version.sh
 └── README.md
 ```
 
